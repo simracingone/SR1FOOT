@@ -26,7 +26,8 @@ function standingRecord(create=true){
 }
 function standingNumbers(row){
   const wins=Math.max(0,Number(row.wins)||0),draws=Math.max(0,Number(row.draws)||0),losses=Math.max(0,Number(row.losses)||0),goalsFor=Math.max(0,Number(row.goalsFor)||0),goalsAgainst=Math.max(0,Number(row.goalsAgainst)||0);
-  return {wins,draws,losses,goalsFor,goalsAgainst,played:wins+draws+losses,difference:goalsFor-goalsAgainst,points:wins*3+draws};
+  const pointsAdjustment=Number(row.pointsAdjustment)||0;
+  return {wins,draws,losses,goalsFor,goalsAgainst,played:wins+draws+losses,difference:goalsFor-goalsAgainst,points:wins*3+draws+pointsAdjustment};
 }
 function standingRows(record){return (record?.rows||[]).map(row=>({...row,...standingNumbers(row)})).filter(row=>club(row.clubId)).sort((a,b)=>b.points-a.points||(record?.source==='official'&&Number.isInteger(a.officialRank)&&Number.isInteger(b.officialRank)?a.officialRank-b.officialRank:0)||b.difference-a.difference||b.goalsFor-a.goalsFor||a.goalsAgainst-b.goalsAgainst||(club(a.clubId)?.name||'').localeCompare(club(b.clubId)?.name||'','fr'))}
 function standingFormDots(row){

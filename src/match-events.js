@@ -109,7 +109,7 @@ function matchForfeitLabel(match) {
 }
 
 function matchCountsForPlayers(match) {
-  return !matchForfeitLabel(match) && match.status === 'played' && match.competition === 'Championnat' && matchHasScore(match);
+  return !matchForfeitLabel(match) && match.status === 'played' && ['Championnat', 'National 2 - Groupe F'].includes(match.competition) && matchHasScore(match);
 }
 
 function matchTimeline(match, legacyClub = ownClub()) {

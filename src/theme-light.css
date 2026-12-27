@@ -30,6 +30,8 @@ body { background: var(--bg); color: #172033; font: 14px/1.45 "Segoe UI", Inter,
 .profile-chip { padding: 9px 0; }
 .profile-avatar { width: 35px; height: 35px; border-radius: 50%; background: #edf2ff; border: 0; color: #4668e2; }
 .quit-app-button{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:38px;padding:6px;border:1px solid #f1dce1;border-radius:10px;background:#fff7f8;color:#ad3650;font-size:11px;font-weight:750;cursor:pointer}.quit-app-button span{font-size:16px}.quit-app-button:hover{border-color:#e9bec8;background:#ffecef;color:#8f2038}
+.refresh-app-button{display:flex;align-items:center;justify-content:center;gap:6px;flex:none;min-height:38px;padding:6px 11px;border:1px solid #d5dff2;border-radius:10px;background:#f5f8ff;color:#3e5bc7;font-size:11px;font-weight:750;white-space:nowrap;cursor:pointer}.refresh-app-button span{font-size:19px;line-height:1}.refresh-app-button:hover{border-color:#aabdf2;background:#eaf0ff}.refresh-app-button:focus-visible{outline:2px solid #496bea;outline-offset:2px}
+@media(max-width:780px){.refresh-app-button{min-width:38px;padding:6px}.refresh-app-button b{display:none}}
 .main-area { margin-left: var(--side-width); width: calc(100% - var(--side-width)); }
 .topbar { height: 72px; padding: 0 30px; background: #fff; border-bottom: 1px solid #e7eaf0; }
 .crumb { gap: 9px; color: #788194; font-size: 11px; letter-spacing: .2px; }
@@ -252,7 +254,9 @@ body{font-family:"Segoe UI Variable","Segoe UI",Arial,sans-serif;font-size:15px;
 .club-entity-card h3{font-size:18px}
 .club-entity-card p,.club-entity-card .entity-meta{font-size:14px}
 .surface-pill{width:max-content;max-width:100%;padding:6px 9px;border-radius:7px;background:#edf5f0;color:#286243;font-size:13px;font-weight:700}
-.brand-crest img{display:block;width:100%;height:100%;padding:4px;object-fit:contain;border-radius:inherit;background:#fff}
+.sidebar .brand { margin-inline:-7px; padding-bottom:10px; flex:none }
+.sidebar .brand-crest { width:min(102px,100%); height:auto; aspect-ratio:1; flex:none; background:none; border:0; border-radius:0; box-shadow:none }
+.brand-crest img{display:block;width:100%;height:100%;padding:1px;object-fit:contain}
 .app-header-logo{width:42px;height:42px;object-fit:contain;border-radius:8px;background:#fff;padding:3px}
 .app-header-logo[hidden]{display:none}
 .settings-card{padding:25px}
@@ -1131,6 +1135,10 @@ body:has(.app-shell) .dashboard-fixture .fixture-date b{font-size:12px}body:has(
 
 @media(min-width:1051px){.tactical-controls{padding:14px;gap:14px;margin-bottom:14px}.tactical-match-picker,.tactical-formation-picker{padding:14px}.tactical-control-title{margin-bottom:12px}.tactical-control-icon{width:40px;height:40px;flex-basis:40px;font-size:20px}.tactical-match-picker select{min-height:44px}.tactical-match-summary{margin-top:12px;padding:10px}.tactical-field-panel,.tactical-roster,.tactical-bench{padding:16px}.tactical-panel-heading{margin-bottom:12px}.tactical-pitch{width:min(100%,500px);height:auto;aspect-ratio:680/1000}.tactical-unified-roster .tactical-player,.tactical-bench-cards .tactical-player{height:auto;min-height:0}.tactical-unified-roster .tactical-player-visual,.tactical-bench-cards .tactical-player-visual{height:auto}.tactical-unified-roster .tactical-player-photo,.tactical-bench-cards .tactical-player-photo{height:auto;max-height:135px;aspect-ratio:3/4}}
 body:has(.tactical-controls) .content{padding-top:14px}body:has(.tactical-controls) .page-head{margin-bottom:10px}body:has(.tactical-controls) .page-head h1{margin:2px 0 1px;font-size:27px;line-height:1.15}body:has(.tactical-controls) .page-sub{font-size:12px;line-height:1.25}
+.players-roster .tactical-unified-roster{grid-template-columns:repeat(auto-fill,168px)!important;grid-auto-columns:168px;justify-content:start}
+.players-roster .tactical-unified-roster .tactical-player{width:168px;min-width:168px;max-width:168px;height:auto;min-height:285px;cursor:pointer}
+.players-roster .tactical-unified-roster .tactical-player-photo{height:auto;max-height:203px;aspect-ratio:3/4}
+.players-roster .tactical-unified-roster .tactical-player:focus-visible{outline:3px solid #4d68c5;outline-offset:3px}
 
 .stats-overview :is(.stats-results-table, .stats-player-table, .player-form-table) thead th { font-size: 12px; }
 .stats-overview :is(.stats-results-table, .stats-player-table) tbody td,
@@ -1243,3 +1251,5 @@ body:has(.tactical-controls) .content{padding-top:14px}body:has(.tactical-contro
 .performance-badge.draw { background: #eef0f4; color: #455369; }
 .performance-badge.loss { background: #fce9eb; color: #8e2c3b; }
 .performance-badge.assist { background: #f0e9fb; color: #5b4388; }
+.topbar #quit-app { width:auto; flex:none; margin-left:12px; padding:6px 12px }
+@media(max-width:1200px){.topbar #quit-app { margin-left:6px; padding:6px 9px }.topbar #quit-app b { display:none }}

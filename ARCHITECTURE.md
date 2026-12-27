@@ -40,6 +40,33 @@ L’application PC reste la source de référence. Le mobile reçoit les donnée
 - `src/backup-manager.css` : présentation du gestionnaire de sauvegardes.
 - `src/notifications.js` : centre de notifications local de la bannière supérieure.
 
+## Extensions
+
+Les extensions autonomes vivent dans `extensions/<id>/`. Leur `manifest.json` décrit
+leur page, leurs assets et leurs fichiers de données. `src/extension-manager.js`
+détecte les manifests, charge le JavaScript et le CSS, puis ajoute la navigation
+de l’extension. Le cœur ne contient donc aucun branchement spécifique à une
+extension.
+
+Une extension peut être retirée en supprimant son répertoire : elle n’est plus
+détectée au prochain lancement et ses fichiers ne sont pas dispersés dans `src/`.
+Les données de l’extension restent également dans son propre sous-répertoire.
+
+Le bouton **Extensions** du bandeau supérieur ouvre le gestionnaire local. Il
+permet d’activer ou de désactiver chaque extension ; le changement est pris en
+compte après rechargement. Les boutons du menu gauche peuvent être déplacés par
+glisser-déposer et leur ordre est conservé dans les paramètres de l’application.
+
+Le moteur partagé de l’équipe type se trouve dans `src/best-team-engine.js`,
+car le Studio graphique peut aussi en avoir besoin. Son écran reste toutefois
+dans `extensions/best-team/`.
+
+L’extension `player-cards` est volontairement en lecture seule : elle consomme
+les joueurs, les statistiques, les clubs et les images déjà gérés par SR1 Foot.
+Les champs de réglage qui concernent l’effectif restent dans le profil joueur,
+pas dans l’extension. L’extension ne peut écrire que le fichier PNG demandé par
+l’utilisateur lors d’un export.
+
 ## Sauvegardes
 
 - Toutes les modifications fonctionnelles continuent d’être écrites immédiatement dans les collections JSON de `data/`.
@@ -60,4 +87,11 @@ L’application PC reste la source de référence. Le mobile reçoit les donnée
 ## Modifier les postes
 
 Les codes, libellés et catégories se trouvent uniquement dans `src/player-positions.js`. Les couleurs correspondantes se trouvent dans `src/player-positions.css`.
+
+# Extension Faits de match
+
+La page Faits de match et le mode tablette résident dans `extensions/match-facts/`.
+Le moteur `src/match-events.js` et les opérations sur les rencontres restent partagés
+avec les statistiques et les autres écrans. La désactivation de l’extension retire
+son entrée du menu et son action depuis Rencontres ; elle ne supprime aucune donnée.
 

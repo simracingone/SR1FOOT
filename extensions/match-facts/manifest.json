@@ -1,0 +1,11 @@
+{
+  "id": "match-facts",
+  "name": "Faits de match",
+  "version": "1.0.0",
+  "page": { "id": "facts", "label": "Faits de match", "icon": "⚑" },
+  "assets": {
+    "css": ["match-events.css", "facts-tablet.css"],
+    "script": ["match-events-ui.js", "fdm.js"]
+  },
+  "data": {}
+}

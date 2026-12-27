@@ -3,9 +3,9 @@ node_modules/
 runtime/
 
 # Données locales et données personnelles
-data/
-img/*
-sauvegarde/
+/data/
+/img/*
+/sauvegarde/
 tmp/
 .android-user/
 .runtime/
@@ -13,6 +13,16 @@ app-debug.apk
 pc-import.json
 /[0-9][0-9]*
 /release/
+
+# Sources graphiques de travail : conservées localement, jamais publiées sur GitHub
+/image/icone tablette/planche-*.png
+/image/icone tablette/decorations/ballon-eclat.png
+/image/icone tablette/decorations/bouclier.png
+/image/icone tablette/decorations/drapeau.png
+/image/icone tablette/decorations/etoile.png
+/image/icone tablette/decorations/fleche.png
+/image/icone tablette/decorations/sifflet.png
+/image/icone tablette/decorations/vitesse.png
 
 # Journaux et exports locaux
 installation.log

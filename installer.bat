@@ -7,6 +7,9 @@ set "RUNTIME=%ROOT%\runtime"
 set "NODE_VERSION=22.14.0"
 set "NODE_ZIP=%TEMP%\sr1-foot-node-%NODE_VERSION%.zip"
 set "INSTALL_LOG=%ROOT%\installation.log"
+set "SR1FOOT_ROOT=%ROOT%"
+set "SR1FOOT_ICON=%ROOT%\src\assets\sr1foot-icon.ico"
+set "SR1FOOT_LAUNCHER=%ROOT%\lancer-sr1-foot.vbs"
 set "NODE="
 set "NPM="
 set "PORTABLE=1"
@@ -68,9 +71,24 @@ echo Node: %NODE% >> "%INSTALL_LOG%"
 "%NODE%" "%NPM%" install --prefix "%ROOT%" --no-audit --no-fund --fetch-retries=3 --fetch-timeout=120000 --loglevel verbose >> "%INSTALL_LOG%" 2>&1
 if errorlevel 1 goto npm_error
 if not exist "%ROOT%\node_modules\electron\dist\electron.exe" goto electron_error
+call :create_shortcut
 echo.
-echo Installation terminee. Lancez demarrer.bat.
+if errorlevel 1 (
+  echo [AVERTISSEMENT] Le raccourci bureau n'a pas pu etre cree. Lancez demarrer.bat depuis ce dossier.
+  echo Installation terminee avec un avertissement.
+) else (
+  echo Installation terminee. Le raccourci SR1 Foot est disponible sur le bureau.
+)
 pause
+exit /b 0
+
+:create_shortcut
+set "SR1FOOT_SHORTCUT="
+for /f "usebackq delims=" %%D in (`powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "[Environment]::GetFolderPath('Desktop')"`) do if not defined SR1FOOT_SHORTCUT set "SR1FOOT_SHORTCUT=%%D\SR1 Foot.lnk"
+if not defined SR1FOOT_SHORTCUT exit /b 1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $ws=New-Object -ComObject WScript.Shell; $s=$ws.CreateShortcut($env:SR1FOOT_SHORTCUT); $s.TargetPath=Join-Path $env:SystemRoot 'System32\wscript.exe'; $s.Arguments='"'+$env:SR1FOOT_LAUNCHER+'"'; $s.WorkingDirectory=$env:SR1FOOT_ROOT; if (Test-Path -LiteralPath $env:SR1FOOT_ICON) { $s.IconLocation=$env:SR1FOOT_ICON+',0' }; $s.Description='Lancer SR1 Foot'; $s.Save()"
+if errorlevel 1 exit /b 1
+if not exist "%SR1FOOT_SHORTCUT%" exit /b 1
 exit /b 0
 
 :download_error

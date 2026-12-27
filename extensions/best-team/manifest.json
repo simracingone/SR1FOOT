@@ -1,0 +1,16 @@
+{
+  "id": "best-team",
+  "name": "Équipe type",
+  "version": "1.0.0",
+  "description": "Proposition d’équipe calculée à partir de l’effectif et des statistiques générales.",
+  "enabled": true,
+  "page": {
+    "id": "bestteam",
+    "label": "Équipe type",
+    "icon": "♜"
+  },
+  "assets": {
+    "script": "best-team.js"
+  },
+  "data": {}
+}

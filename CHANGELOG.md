@@ -1,11 +1,15 @@
 # Historique des versions
 
-## Modifications en cours
+## 1.3.3 — 27 décembre 2026
 
 - Retrait des tâches de mise à jour et réorganisation des paramètres Windows.
 - Calendrier et statistiques : résultats lisibles, écussons alignés et prise en charge des forfaits à domicile ou à l’extérieur.
 - Clubs et équipes : vues grille et liste, cartes alignées et écussons agrandis.
 - Équipe type, Studio graphique, cartes joueurs et classement : profils et données plus lisibles.
+- Extensions autonomes pour les faits de match, l’équipe type, les cartes joueurs et PippoFoot.
+- Sauvegardes complètes ou par club, avec toutes ses équipes, rencontres, joueurs et images ; import ciblé.
+- PippoFoot : zones de montée, descente et départage alignées sur le tableau 2026/2027 du District de l’Isère.
+- Paramètres simplifiés et bouton Rafraîchir dans la barre supérieure.
 
 ## 1.3.2 — 12 décembre 2026
 

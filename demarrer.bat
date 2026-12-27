@@ -8,9 +8,5 @@ if not exist "%APP_ROOT%\node_modules\electron\dist\electron.exe" (
   pause
   exit /b 1
 )
-"%APP_ROOT%\node_modules\electron\dist\electron.exe" .
-if errorlevel 1 (
-  echo SR1 Foot n'a pas pu demarrer. Verifiez que tous les fichiers du logiciel sont presents.
-  pause
-  exit /b 1
-)
+wscript.exe "%APP_ROOT%\lancer-sr1-foot.vbs"
+exit /b 0

@@ -2,6 +2,8 @@
 const backupState = {
   info: null,
   saving: false,
+  clubSaving: false,
+  historyOpen: false,
   deleting: '',
   lastManualBackup: localStorage.getItem('sr1-foot-last-manual-backup') || ''
 };
@@ -45,37 +47,41 @@ function mobilePreparationPanel() {
     <p class="backup-summary">Exporte les équipes, les joueurs, les clubs, les photos et les logos dans un paquet à transférer sur le téléphone. La PWA pourra ensuite fonctionner hors connexion pendant le match.</p>
     <div class="backup-content-list"><span><i>✓</i> Toutes les équipes</span><span><i>✓</i> Tous les joueurs</span><span><i>✓</i> Photos et logos</span></div>
     <div class="backup-actions"><button class="btn-primary" type="button" data-mobile-preparation ${backupState.mobileExporting ? 'disabled' : ''}>${backupState.mobileExporting ? 'PRÉPARATION EN COURS…' : '⇄ EXPORTER POUR LE TÉLÉPHONE'}</button></div>
-    <p class="backup-help"><b>Mode d’emploi :</b> crée ce paquet après une modification d’effectif, puis ouvre-le dans SR1 Foot Mobile avec « Importer la préparation ».</p>
   </section>`;
 }
 
 function backupPanel() {
   const free = backupState.info?.freeBytes;
   const lowSpace = free !== null && free !== undefined && free < 500 * 1024 * 1024;
+  const backupCount = backupState.info?.backups?.length || 0;
   return `<div class="settings-backup-head">
-      <div><span>SÉCURITÉ DES DONNÉES</span><h2 id="settings-data-title">Sauvegardes locales</h2><p>Une copie complète en un clic, sans connexion Internet.</p></div>
+      <div><span>DONNÉES LOCALES</span><h2 id="settings-data-title">Sauvegarder et restaurer</h2><p>Choisis une copie complète ou l’export d’un seul club.</p></div>
       <span class="backup-local-badge">100 % LOCAL</span>
     </div>
+    <div class="settings-backup-grid">
     <section class="panel backup-manager-card">
-      <header class="backup-card-head"><span class="backup-card-icon">🛡</span><div><small>SAUVEGARDE MANUELLE</small><h2>Protéger mes données</h2></div></header>
-      <p class="backup-summary">SR1 Foot copie toutes les données JSON, les photos, les logos et les compositions. Le fichier est automatiquement nommé et rangé dans le dossier dédié.</p>
-      <div class="backup-content-list">
-        <span><i>✓</i> Clubs, équipes et saisons</span>
-        <span><i>✓</i> Joueurs, matchs et statistiques</span>
-        <span><i>✓</i> Photos, logos et compositions</span>
-      </div>
+      <header class="backup-card-head"><span class="backup-card-icon">🛡</span><div><small>TOUTES LES DONNÉES</small><h2>Sauvegarde complète</h2></div></header>
+      <p class="backup-summary">Tous les clubs, équipes, joueurs, matchs, saisons et images dans un seul fichier.</p>
       <div class="backup-destination ${lowSpace ? 'low-space' : ''}">
         <span class="backup-folder-icon">▣</span>
         <div><small>DOSSIER DE SAUVEGARDE</small><b>${esc(backupState.info?.directory || 'sauvegarde\\manuelles')}</b><em>${esc(backupLastDate())}</em></div>
         <strong>${lowSpace ? '⚠ ' : ''}${backupStorageSize(free)} libres</strong>
       </div>
       <div class="backup-actions">
-        <button class="btn-primary" type="button" data-backup-now ${backupState.saving ? 'disabled' : ''}>${backupState.saving ? 'CRÉATION EN COURS…' : '⬇ SAUVEGARDER MAINTENANT'}</button>
-        <button class="btn-secondary" type="button" data-import>↥ RESTAURER OU IMPORTER</button>
+        <button class="btn-primary" type="button" data-backup-now ${backupState.saving ? 'disabled' : ''}>${backupState.saving ? 'CRÉATION EN COURS…' : '⬇ SAUVEGARDER TOUT'}</button>
       </div>
-      ${backupHistoryTable()}
-      <p class="backup-help"><b>À retenir :</b> aucune sauvegarde n’est créée automatiquement. SR1 Foot affiche seulement un rappel tous les sept jours. Les mises à jour du logiciel se font manuellement depuis GitHub et restent sous la responsabilité de l’utilisateur.</p>
     </section>
+    <section class="panel backup-manager-card">
+      <header class="backup-card-head"><span class="backup-card-icon">♜</span><div><small>UN SEUL CLUB</small><h2>Sauvegarde par club</h2></div></header>
+      <p class="backup-summary">Toutes ses équipes, joueurs, matchs, faits de match, saisons, compositions et images associées.</p>
+      <div class="backup-club-controls"><label for="backup-club-select">Club à sauvegarder<select id="backup-club-select" ${backupState.clubSaving ? 'disabled' : ''}>${managedClubs().map(item => `<option value="${esc(item.id)}" ${item.id === ownClub() ? 'selected' : ''}>${esc(item.name)} · ${teamsForClub(item.id).length} équipe(s)</option>`).join('')}</select></label><button class="btn-primary" type="button" data-backup-club ${backupState.clubSaving || !managedClubs().length ? 'disabled' : ''}>${backupState.clubSaving ? 'CRÉATION EN COURS…' : '⬇ EXPORTER CE CLUB'}</button></div>
+    </section>
+    </div>
+    <section class="panel panel-pad settings-restore">
+      <div><small>IMPORTER UN FICHIER</small><h3>Restaurer une sauvegarde</h3><p>Fusionne les données ou remplace celles du fichier choisi. Pour un export par club, seul ce club est concerné.</p></div>
+      <button class="btn-secondary" type="button" data-import>↥ CHOISIR UN FICHIER</button>
+    </section>
+    <details class="settings-backup-history" ${backupState.historyOpen ? 'open' : ''}><summary>Historique local · ${backupCount} sauvegarde${backupCount > 1 ? 's' : ''}</summary>${backupHistoryTable()}</details>
     ${mobilePreparationPanel()}`;
 }
 
@@ -99,9 +105,27 @@ function suggestRegularBackup() {
   }
 }
 window.addEventListener('DOMContentLoaded', suggestRegularBackup);
+content.addEventListener('toggle', event => {
+  if (event.target.matches?.('.settings-backup-history')) backupState.historyOpen = event.target.open;
+}, true);
 
 content.addEventListener('click', async event => {
-  const button = event.target.closest('[data-backup-now],[data-delete-backup],[data-mobile-preparation]');
+  const importButton = event.target.closest('[data-import]');
+  if (importButton) {
+    event.stopImmediatePropagation();
+    try {
+      const result = await window.stadium.selectBackup();
+      if (result.canceled) return;
+      transferToken = result.token;
+      const counts = result.counts;
+      const summary = result.scope === 'club'
+        ? `<p><b>${esc(result.clubName)}</b> · ${counts.teams} équipes · ${counts.players} joueurs · ${counts.matches} matchs · ${counts.formations} compositions · ${counts.standings} classements · ${result.images} images.</p><p>Fusionner met à jour les fiches du club. Remplacer retire les données locales de ce club avant import, sans toucher aux autres clubs.</p>`
+        : `<p>Sauvegarde complète · ${counts.clubs} clubs · ${counts.teams} équipes · ${counts.matches} matchs.</p><p>Fusionner ajoute ou met à jour les fiches. Remplacer utilise entièrement le fichier importé.</p>`;
+      modal('Importer une sauvegarde', `${summary}<button class="btn-secondary" data-import-mode="merge">FUSIONNER</button> <button class="btn-primary" data-import-mode="replace">REMPLACER</button>`);
+    } catch (error) { message(error.message); }
+    return;
+  }
+  const button = event.target.closest('[data-backup-now],[data-backup-club],[data-delete-backup],[data-mobile-preparation]');
   if (!button) return;
   event.stopImmediatePropagation();
 
@@ -138,6 +162,26 @@ content.addEventListener('click', async event => {
       message(error.message);
     } finally {
       backupState.mobileExporting = false;
+      render();
+    }
+    return;
+  }
+
+  if (button.hasAttribute('data-backup-club')) {
+    const clubId = content.querySelector('#backup-club-select')?.value;
+    backupState.clubSaving = true;
+    render();
+    try {
+      const result = await window.stadium.exportClubBackup(clubId);
+      backupState.info = await window.stadium.backupInfo();
+      backupState.lastManualBackup = new Date().toISOString();
+      localStorage.setItem('sr1-foot-last-manual-backup', backupState.lastManualBackup);
+      message(`Club sauvegardé : ${result.counts.teams} équipes, ${result.counts.matches} matchs.`);
+    } catch (error) {
+      SR1Notifications.add({ type: 'error', title: 'Sauvegarde du club impossible', message: error.message, page: 'settings' });
+      message(error.message);
+    } finally {
+      backupState.clubSaving = false;
       render();
     }
     return;

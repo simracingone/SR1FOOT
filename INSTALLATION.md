@@ -7,7 +7,7 @@ SR1 Foot est une application Windows locale. Une connexion Internet est nécessa
 - Windows 10 ou Windows 11 en 64 bits ;
 - environ 500 Mo d’espace libre ;
 - une connexion Internet pour la première installation ;
-- les droits d’écriture dans le dossier où se trouve l’application.
+- un dossier où votre compte Windows a les droits d’écriture, par exemple `Documents\SR1-Foot` ou `Téléchargements\SR1-Foot` ; les dossiers système comme `C:\Program Files` sont à éviter.
 
 ## Installation simple sous Windows
 
@@ -17,7 +17,9 @@ SR1 Foot est une application Windows locale. Une connexion Internet est nécessa
 4. Ouvrez le dossier décompressé.
 5. Double-cliquez sur `installer.bat`.
 6. Attendez le message **Installation terminée**.
-7. Double-cliquez ensuite sur `demarrer.bat`.
+7. Utilisez le raccourci **SR1 Foot** créé automatiquement sur le bureau.
+
+L’installation ne demande pas de droits administrateur : elle utilise un Node.js portable et les composants locaux au dossier de l’application. Le raccourci est créé pour votre compte Windows uniquement.
 
 Ne lancez pas l’application directement depuis l’archive ZIP : elle doit d’abord être décompressée.
 
@@ -26,7 +28,7 @@ Ne lancez pas l’application directement depuis l’archive ZIP : elle doit d�
 1. Copiez le dossier complet de SR1 Foot sur la clé USB.
 2. Lancez `installer.bat` depuis la clé.
 3. Si Node.js n’est pas présent sur l’ordinateur, l’installateur place une version portable dans le dossier `runtime` de la clé.
-4. Pour utiliser le logiciel, lancez `demarrer.bat`.
+4. Pour utiliser le logiciel, lancez `demarrer.bat` depuis la clé (le raccourci du bureau ne fonctionnera que tant que la clé conserve la même lettre de lecteur).
 
 Après l’installation, conservez ensemble le code, `node_modules`, `runtime`, `data` et `img`. Les données restent sur le support utilisé.
 

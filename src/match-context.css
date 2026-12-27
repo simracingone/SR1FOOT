@@ -1,14 +1,14 @@
 /* Club, équipe et rencontre : même ligne de libellés, mêmes contrôles. */
-.topbar-context { flex:0 1 860px; gap:7px; }
+.topbar .topbar-context { flex:1 1 820px; gap:10px; padding:6px 9px; background:#f6f8fc; border-color:#e1e7f1; }
 .topbar-context > label {
   --context-accent:#315a9f;
   --context-border:#c3d6f1;
   --context-background:linear-gradient(100deg,#e1edff,#f0f6ff);
-  flex:0 1 172px;
+  flex:1 1 200px;
   min-width:0;
   margin:0;
 }
-.topbar-context > label:first-child { flex-basis:180px; min-width:0; }
+.topbar-context > label:first-child { flex-basis:210px; min-width:0; }
 .topbar-context > .topbar-team-field {
   --context-accent:#24654d;
   --context-border:#b7ddca;
@@ -18,7 +18,7 @@
   --context-accent:#4357a5;
   --context-border:#ccd7f5;
   --context-background:linear-gradient(100deg,#e1eaff,#edeaff 65%,#f8e6ed);
-  flex:1 1 385px;
+  flex:2 1 385px;
   min-width:180px;
 }
 .topbar-context > .topbar-context-divider { flex:0 0 1px; }
@@ -69,16 +69,24 @@
   color:#233952;
 }
 .topbar-context-control option { background:#fff; color:#2c405b; }
-.topbar:has(.topbar-match-field) { gap:16px; }
-.topbar:has(.topbar-match-field) .crumb { min-width:0; }
+.topbar:has(.topbar-match-field) { justify-content:flex-start; gap:12px; padding-inline:20px; }
+.topbar:has(.topbar-match-field) .crumb { min-width:0; padding-right:8px; }
+.topbar .topbar-right { margin-left:auto; flex:none; gap:14px; }
+.topbar .connection { white-space:nowrap; letter-spacing:.03em; }
+.topbar .notification-button,.topbar #quit-app { height:42px; border-radius:12px; box-shadow:none; }
+.topbar #quit-app { margin-left:0; padding-inline:14px; gap:8px; font-size:12px; }
+.topbar .topbar-context > label { --context-background:#fff; --context-border:#dae2ef; }
+.topbar .topbar-context > label > span:first-child { margin-bottom:3px; font-size:10px; letter-spacing:.06em; }
+.topbar .topbar-context select { font-size:12px; font-weight:600; }
 @media(max-width:1500px) {
   .topbar:has(.topbar-match-field) .connection { display:none; }
   .topbar:has(.topbar-match-field) .crumb > span,.topbar:has(.topbar-match-field) .crumb > b { display:none; }
-  .topbar-context { flex-basis:760px; }
+  .topbar .topbar-context { flex-basis:680px; }
 }
 @media(max-width:1180px) {
   .topbar:has(.topbar-match-field) { flex-wrap:wrap; height:auto; min-height:59px; padding-top:8px; padding-bottom:8px; gap:8px 14px; }
-  .topbar-context { flex-basis:100%; order:3; }
+  .topbar .topbar-context { flex-basis:100%; order:3; }
+  .topbar:has(.topbar-match-field) .crumb { margin-right:auto; }
   .topbar-context > .topbar-match-field { flex-basis:45%; min-width:0; }
   .topbar-context > label:first-child,.topbar-context > label { min-width:0; }
 }

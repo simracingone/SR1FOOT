@@ -1,0 +1,17 @@
+{
+  "id": "player-cards",
+  "name": "Cartes joueurs",
+  "version": "1.0.0",
+  "description": "Affichage et export des cartes joueurs à partir des données générales de l’effectif.",
+  "enabled": true,
+  "page": {
+    "id": "rating",
+    "label": "Cartes joueurs",
+    "icon": "★"
+  },
+  "assets": {
+    "script": "rating-cards.js",
+    "css": "rating-cards.css"
+  },
+  "data": {}
+}

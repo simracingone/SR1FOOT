@@ -4,7 +4,7 @@
 
 SR1 Foot réunit l’effectif, les compositions, les résultats et les statistiques dans une application Windows pensée pour les entraîneurs et les responsables de clubs de football amateur.
 
-[**Télécharger SR1 Foot 1.3.2 pour Windows**](https://github.com/simracingone/SR1FOOT/releases/download/v1.3.2/SR1FOOT-Windows-v1.3.2.zip) · [Voir les nouveautés](CHANGELOG.md) · [Lire le mode d’emploi](UTILISATION.md)
+[**Télécharger SR1 Foot 1.3.3 pour Windows**](https://github.com/simracingone/SR1FOOT/releases/download/v1.3.3/SR1FOOT-Windows-v1.3.3.zip) · [Voir les nouveautés](CHANGELOG.md) · [Lire le mode d’emploi](UTILISATION.md)
 
 ![Une équipe de football amateur écoute son entraîneur au bord du terrain](docs/presentation/football-amateur.webp)
 
@@ -33,7 +33,7 @@ SR1 Foot réunit l’effectif, les compositions, les résultats et les statistiq
 
 1. Téléchargez et décompressez l’archive Windows.
 2. Lancez `installer.bat` pour installer les composants nécessaires.
-3. Lancez `demarrer.bat`, puis créez votre club et votre équipe dans **Clubs & équipes**.
+3. Lancez SR1 Foot avec le raccourci créé sur le bureau, ou avec `demarrer.bat`, puis créez votre club et votre équipe dans **Clubs & équipes**.
 
 [Guide d’installation et de mise à jour](INSTALLATION.md) · [Mode d’emploi complet](UTILISATION.md)
 

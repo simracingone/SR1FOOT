@@ -4,11 +4,14 @@ const fs = require('node:fs/promises');
 const { mkdirSync } = require('node:fs');
 const crypto = require('node:crypto');
 const { editMatchEvents, applyLiveCommand, stopLiveClock } = require('./match-live.js');
+const { clubData, referencedImages, validateClubData, mergeClubData } = require('./club-backup.js');
+
 
 const projectRoot = app.getAppPath();
 const dataDirectory = path.join(projectRoot, 'data');
 const imageDirectory = path.join(projectRoot, 'img');
 const dataFiles = { players: 'players.json', matches: 'matches.json', clubs: 'clubs.json', settings: 'settings.json', teams: 'teams.json', formations: 'formations.json', seasons: 'seasons.json', standings: 'standings.json' };
+const extensionsDirectory = path.join(projectRoot, 'extensions');
 const pendingImports = new Map();
 let dataQueue = Promise.resolve();
 
@@ -50,9 +53,10 @@ async function uniqueFilePath(requestedPath) {
 }
 
 function validBundle(bundle) {
-  if (!bundle || bundle.format !== 'stadium-club-transfer' || bundle.version !== 1 || !bundle.data || !Array.isArray(bundle.assets)) throw new Error('Ce fichier n’est pas une sauvegarde SR1 Foot reconnue.');
+  if (!bundle || bundle.format !== 'stadium-club-transfer' || ![1, 2].includes(bundle.version) || !bundle.data || !Array.isArray(bundle.assets)) throw new Error('Ce fichier n’est pas une sauvegarde SR1 Foot reconnue.');
+  if (bundle.version === 2 && bundle.scope !== 'club') throw new Error('Le type de sauvegarde est invalide.');
   for (const key of Object.keys(dataFiles)) if (!Array.isArray(bundle.data[key])) {
-    if (key === 'teams' || key === 'formations' || key === 'seasons' || key === 'standings') bundle.data[key] = [];
+    if (bundle.version === 1 && (key === 'teams' || key === 'formations' || key === 'seasons' || key === 'standings')) bundle.data[key] = [];
     else throw new Error(`La collection ${key} est absente ou invalide.`);
   }
   const safeAsset = /^img\/(?:club|joueurs|application)\/[\w.-]+\.(?:png|jpe?g|webp)$/i;
@@ -64,6 +68,7 @@ function validBundle(bundle) {
     totalBytes += byteLength;
   }
   if (totalBytes > 250 * 1024 * 1024) throw new Error('La sauvegarde dépasse la limite de 250 Mo.');
+  if (bundle.version === 2) validateClubData(bundle);
   return true;
 }
 
@@ -80,7 +85,7 @@ async function readCollection(collection) {
   }
 }
 
-async function collectImageAssets(directory = imageDirectory) {
+async function collectImageAssets(directory = imageDirectory, selectedPaths = null) {
   const assets = [];
   const extensions = new Set(['.png', '.jpg', '.jpeg', '.webp']);
   async function walk(folder) {
@@ -92,7 +97,7 @@ async function collectImageAssets(directory = imageDirectory) {
       if (entry.isDirectory()) await walk(fullPath);
       else if (entry.isFile() && extensions.has(path.extname(entry.name).toLowerCase())) {
         const relative = path.relative(projectRoot, fullPath).replace(/\\/g, '/');
-        if (!/^img\/(?:club|joueurs|application)\/[\w.-]+\.(?:png|jpe?g|webp)$/i.test(relative)) continue;
+        if (!/^img\/(?:club|joueurs|application)\/[\w.-]+\.(?:png|jpe?g|webp)$/i.test(relative) || (selectedPaths && !selectedPaths.has(relative))) continue;
         const bytes = await fs.readFile(fullPath);
         assets.push({ path: relative, base64: bytes.toString('base64') });
       }
@@ -125,6 +130,61 @@ async function writeCollection(collection, records) {
 }
 
 ipcMain.handle('data:read', (_event, collection) => inDataQueue(() => readCollection(collection)));
+async function readExtensionManifest(id) {
+  if (typeof id !== 'string' || !/^[a-z0-9][a-z0-9_-]*$/i.test(id)) throw new Error('Identifiant d’extension invalide.');
+  const directory = path.join(extensionsDirectory, id);
+  const manifestPath = path.join(directory, 'manifest.json');
+  const manifest = JSON.parse(await fs.readFile(manifestPath, 'utf8'));
+  if (manifest.id !== id || !manifest.page?.id) throw new Error(`Manifest invalide pour l’extension ${id}.`);
+  return { ...manifest, id, directory };
+}
+
+ipcMain.handle('extension:list', () => inDataQueue(async () => {
+  let entries = [];
+  try { entries = await fs.readdir(extensionsDirectory, { withFileTypes: true }); }
+  catch (error) { if (error.code === 'ENOENT') return []; throw error; }
+  const extensions = [];
+  const settings = (await readCollection('settings'))[0] || {};
+  const extensionStates = settings.extensionStates && typeof settings.extensionStates === 'object' ? settings.extensionStates : {};
+  for (const entry of entries) {
+    if (!entry.isDirectory()) continue;
+    try {
+      const manifest = await readExtensionManifest(entry.name);
+      extensions.push({
+        id: manifest.id,
+        name: manifest.name || manifest.id,
+        version: manifest.version || '0.0.0',
+        enabled: extensionStates[manifest.id] !== false,
+        page: manifest.page,
+        assets: manifest.assets || {}
+      });
+    } catch (error) { console.warn(`[extensions] ${entry.name}: ${error.message}`); }
+  }
+  return extensions.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+}));
+
+ipcMain.handle('extension:set-enabled', (_event, { id, enabled } = {}) => inDataQueue(async () => {
+  await readExtensionManifest(id);
+  const records = await readCollection('settings');
+  const current = records[0] || {};
+  const extensionStates = current.extensionStates && typeof current.extensionStates === 'object' ? current.extensionStates : {};
+  const next = { ...current, extensionStates: { ...extensionStates, [id]: Boolean(enabled) } };
+  await writeCollection('settings', [next]);
+  publishData('settings', [next]);
+  return { id, enabled: next.extensionStates[id] };
+}));
+
+ipcMain.handle('extension:data-read', (_event, id) => inDataQueue(async () => {
+  const manifest = await readExtensionManifest(id);
+  const directory = path.join(extensionsDirectory, id, 'data');
+  const files = manifest.data && typeof manifest.data === 'object' ? manifest.data : {};
+  const output = {};
+  for (const [key, name] of Object.entries(files)) {
+    if (typeof name !== 'string' || !/^[\w.-]+\.json$/i.test(name)) throw new Error(`Fichier de données invalide pour l’extension ${id}.`);
+    output[key] = JSON.parse(await fs.readFile(path.join(directory, name), 'utf8'));
+  }
+  return output;
+}));
 ipcMain.handle('data:snapshot', () => inDataQueue(async () => Object.fromEntries(
   await Promise.all(Object.keys(dataFiles).map(async key => [key, await readCollection(key)]))
 )));
@@ -321,6 +381,29 @@ ipcMain.handle('backup:export', async event => {
   return { canceled: false, filePath: destination, directory: manualBackupDirectory, sizeBytes: bytes.length, remainingBytes, lowSpace, counts: Object.fromEntries(Object.entries(bundle.data).map(([key, value]) => [key, value.length])), images: bundle.assets.length };
 });
 
+ipcMain.handle('backup:export-club', (event, clubId) => inDataQueue(async () => {
+  if (typeof clubId !== 'string' || !clubId) throw new Error('Choisis un club à sauvegarder.');
+  const all = Object.fromEntries(await Promise.all(Object.keys(dataFiles).map(async key => [key, await readCollection(key)])));
+  const data = clubData(all, clubId);
+  const images = referencedImages(data);
+  const bundle = { format: 'stadium-club-transfer', version: 2, scope: 'club', clubId,
+    exportedAt: new Date().toISOString(), data,
+    assets: await collectImageAssets(imageDirectory, images) };
+  validBundle(bundle);
+  const name = data.clubs.find(item => item.id === clubId)?.name;
+  const backupName = safeDefaultName('', `SR1-Foot-club-${filenameSlug(name, 'club')}-${fileTimestamp()}.stadium.json`, '.stadium.json');
+  const bytes = Buffer.from(`${JSON.stringify(bundle)}\n`, 'utf8');
+  const free = await availableDiskBytes(manualBackupDirectory);
+  if (free !== null && free < bytes.length + 50 * 1024 * 1024) throw new Error('Espace insuffisant pour créer la sauvegarde.');
+  const destination = await uniqueFilePath(path.join(manualBackupDirectory, backupName));
+  const temporary = `${destination}.tmp`;
+  try { await fs.writeFile(temporary, bytes); await fs.rename(temporary, destination); }
+  finally { await fs.unlink(temporary).catch(() => {}); }
+  event.sender.send('notification:add', { type: 'success', title: 'Club sauvegardé', message: `${name} : ${data.teams.length} équipe(s) incluses.`, page: 'settings' });
+  return { canceled: false, filePath: destination, sizeBytes: bytes.length,
+    counts: Object.fromEntries(Object.entries(data).map(([key, records]) => [key, records.length])), images: bundle.assets.length };
+}));
+
 ipcMain.handle('backup:select', async event => {
   const owner = BrowserWindow.fromWebContents(event.sender);
   const result = await dialog.showOpenDialog(owner, {
@@ -343,6 +426,8 @@ ipcMain.handle('backup:select', async event => {
   return {
     canceled: false,
     token,
+    scope: bundle.version === 2 ? 'club' : 'complete',
+    clubName: bundle.version === 2 ? bundle.data.clubs.find(item => item.id === bundle.clubId)?.name : '',
     exportedAt: bundle.exportedAt || '',
     counts: Object.fromEntries(Object.entries(bundle.data).map(([key, value]) => [key, value.length])),
     images: bundle.assets.length
@@ -354,6 +439,21 @@ ipcMain.handle('backup:apply', (event, { token, mode } = {}) => inDataQueue(asyn
   const bundle = pendingImports.get(token);
   if (!bundle) throw new Error('La sélection a expiré. Choisis à nouveau le fichier de transfert.');
   validBundle(bundle);
+  if (bundle.version === 2) {
+    const current = Object.fromEntries(await Promise.all(Object.keys(dataFiles).map(async key => [key, await readCollection(key)])));
+    const next = mergeClubData(current, bundle, mode);
+    for (const asset of bundle.assets) {
+      const destination = path.resolve(projectRoot, asset.path);
+      if (!destination.startsWith(`${projectRoot}${path.sep}`)) throw new Error('Chemin d’image non autorisé.');
+      await fs.mkdir(path.dirname(destination), { recursive: true });
+      await fs.writeFile(destination, Buffer.from(asset.base64, 'base64'));
+    }
+    for (const key of Object.keys(dataFiles)) await writeCollection(key, next[key]);
+    for (const key of Object.keys(dataFiles)) publishData(key, next[key], event.sender);
+    pendingImports.delete(token);
+    event.sender.send('notification:add', { type: 'success', title: 'Club importé', message: `${bundle.data.clubs.find(item => item.id === bundle.clubId)?.name} et ses ${bundle.data.teams.length} équipes ont été importés.`, page: 'settings' });
+    return { counts: Object.fromEntries(Object.entries(next).map(([key, value]) => [key, value.length])), images: bundle.assets.length };
+  }
   const nextData = {};
   for (const key of Object.keys(dataFiles)) {
     if (mode === 'replace') nextData[key] = bundle.data[key];
@@ -451,28 +551,21 @@ function openWindow(mode) {
   });
   windows.set(mode, win);
   win.on('closed', () => windows.delete(mode));
+  win.webContents.on('did-fail-load', (_event, code, description, url) => console.error(`[SR1 Foot] chargement impossible ${code}: ${description} (${url})`));
+  win.webContents.on('render-process-gone', (_event, details) => console.error('[SR1 Foot] renderer arrêté', details));
+  win.webContents.on('console-message', (_event, level, message, line, sourceId) => console.error(`[SR1 Foot renderer] ${message} (${sourceId}:${line})`));
   if (tablet) win.maximize();
-  win.loadFile(path.join(__dirname, tablet ? 'fdm.html' : 'index.html'));
+  win.loadFile(tablet ? path.join(extensionsDirectory, 'match-facts', 'fdm.html') : path.join(__dirname, 'index.html'));
 }
 
 const launchMode = process.argv.includes('--fdm') ? 'fdm' : 'main';
-const originalProfile = app.getPath('userData');
-// Le profil Electron global peut rester verrouillé par une ancienne copie
-// installée ailleurs. Utiliser un profil de lancement propre au projet évite
-// qu'une autre installation empêche SR1FOOT de démarrer.
-const lockDirectory = path.join(projectRoot, '.runtime', 'pc-profile');
-mkdirSync(lockDirectory, { recursive: true });
-app.setPath('userData', lockDirectory);
-const acquiredLock = app.requestSingleInstanceLock({ mode: launchMode });
-app.setPath('userData', originalProfile);
-if (!acquiredLock) app.quit();
-else {
-  app.on('second-instance', (_event, _args, _directory, data) => {
-    app.whenReady().then(() => openWindow(data?.mode === 'fdm' ? 'fdm' : 'main'));
-  });
-  app.whenReady().then(() => {
-    openWindow(launchMode);
-    app.on('activate', () => { if (!BrowserWindow.getAllWindows().length) openWindow(launchMode); });
-  });
-  app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
-}
+// Garder les fichiers temporaires et le cache dans le dossier du projet,
+// utilisé par le lanceur portable de SR1 Foot.
+const runtimeProfile = path.join(projectRoot, '.runtime', 'pc-profile');
+mkdirSync(runtimeProfile, { recursive: true });
+app.setPath('userData', runtimeProfile);
+app.whenReady().then(() => {
+  openWindow(launchMode);
+  app.on('activate', () => { if (!BrowserWindow.getAllWindows().length) openWindow(launchMode); });
+});
+app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });

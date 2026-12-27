@@ -22,7 +22,7 @@ function appChooseMatch(id) {
   const saved=state.formations.find(item=>item.teamId===activeTeam()?.id&&(item.seasonId||'')===activeSeasonId()&&item.matchId===id);
   composition=tacticalNormalize(saved||{matchId:id,formation:composition.formation||'4-3-3',participantIds:match.participantIds||[]});
   studioCompositionId=saved?.id||'';
-  if(factsMatchId!==id)factsSelectMatch(id);
+  if(typeof factsSelectMatch === 'function' && factsMatchId!==id)factsSelectMatch(id);
   return true;
 }
 function appPrepareMatch() {
@@ -33,7 +33,7 @@ function appPrepareMatch() {
   if(appMatchContext!==key||appMatchSelections.has(key)){
     appMatchContext=key;appMatchSelections.delete(key);tacticalEnsure();
     composition=tacticalNormalize({formation:composition.formation||'4-3-3'});
-    factsSelectMatch('');studioCompositionId='';
+    if(typeof factsSelectMatch === 'function')factsSelectMatch('');studioCompositionId='';
   }
 }
 function appRenderContextLogos(containerId, clubs) {
