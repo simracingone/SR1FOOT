@@ -10,7 +10,6 @@ android {
         targetSdk 35
         versionCode 5
         versionName '0.4.1'
-        testInstrumentationRunner 'fr.sr1foot.android.NativeTestRunner'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

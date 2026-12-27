@@ -12,7 +12,7 @@ SR1 Foot est une application Windows locale. Une connexion Internet est nécessa
 ## Installation simple sous Windows
 
 1. Ouvrez les [releases GitHub](https://github.com/simracingone/SR1FOOT/releases) et choisissez la version souhaitée.
-2. Téléchargez l’archive Windows `SR1FOOT-Windows-v1.3.4.zip` pour la version 1.3.4.
+2. Téléchargez l’archive Windows `SR1FOOT-Windows-v1.3.5.zip` pour la version 1.3.5.
 3. Décompressez entièrement le fichier ZIP dans un dossier, par exemple `Documents\SR1-Foot`.
 4. Ouvrez le dossier décompressé.
 5. Double-cliquez sur `installer.bat`.

@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.3.5 — 27 décembre 2026
+
+- Android est désormais présenté sur la page d’accueil GitHub avec son APK et un guide d’installation court.
+- Retrait du dépôt public des fichiers réservés au développement et des brouillons de conception, conservés localement.
+
 ## 1.3.4 — 27 décembre 2026
 
 - Publication Windows corrigée : application vierge de clubs, équipes, joueurs, matchs, images personnelles et extensions.

@@ -4,13 +4,21 @@
 
 SR1 Foot réunit l’effectif, les compositions, les résultats et les statistiques dans une application Windows pensée pour les entraîneurs et les responsables de clubs de football amateur.
 
-[**Télécharger SR1 Foot 1.3.4 pour Windows**](https://github.com/simracingone/SR1FOOT/releases/download/v1.3.4/SR1FOOT-Windows-v1.3.4.zip) · [Voir les nouveautés](CHANGELOG.md) · [Lire le mode d’emploi](UTILISATION.md)
+[**Télécharger SR1 Foot 1.3.5 pour Windows**](https://github.com/simracingone/SR1FOOT/releases/download/v1.3.5/SR1FOOT-Windows-v1.3.5.zip) · [**Télécharger SR1 Foot pour Android**](https://github.com/simracingone/SR1FOOT/releases/download/android-v0.4.1/SR1FOOT-Android-v0.4.1.apk) · [Voir les nouveautés](CHANGELOG.md) · [Lire le mode d’emploi](UTILISATION.md)
 
 ![Une équipe de football amateur écoute son entraîneur au bord du terrain](docs/presentation/football-amateur.webp)
 
 **Gratuit · Windows 10 et 11 · Hors connexion après l’installation**
 
 L’application est fournie vierge : aucun club, joueur, match, logo personnel ou extension n’est inclus. Chaque utilisateur crée ses propres données. Les extensions seront proposées séparément.
+
+## Installer sur Android
+
+1. Depuis le téléphone Android, téléchargez [SR1 Foot Android 0.4.1 (.apk)](https://github.com/simracingone/SR1FOOT/releases/download/android-v0.4.1/SR1FOOT-Android-v0.4.1.apk).
+2. Ouvrez le fichier téléchargé. Si Android le demande, autorisez l’installation depuis votre navigateur ou gestionnaire de fichiers, puis touchez **Installer**. [Aide Android pour cette étape](https://support.google.com/android/answer/9457058?hl=fr).
+3. Ouvrez **SR1 Foot** et créez vos propres données, ou importez une sauvegarde compatible depuis les paramètres.
+
+La version Android fonctionne à partir d’Android 8 et conserve ses données sur le téléphone. Elle ne synchronise pas automatiquement les données de la version Windows.
 
 ## Avant, pendant et après le match
 
@@ -50,6 +58,6 @@ Les fiches, photos de joueurs et sauvegardes sont stockées sur votre ordinateur
 
 SR1 Foot utilise Electron, HTML, CSS et JavaScript. Pour le lancer depuis le code source avec Node.js 22, utilisez `npm install` puis `npm start`.
 
-SR1 Foot est créé par **Philippe Mourier**. Le code et les créations originales du projet sont disponibles sous [CC BY-NC 4.0](LICENSE). Les composants tiers conservent leurs licences. [Architecture du projet](ARCHITECTURE.md)
+SR1 Foot est créé par **Philippe Mourier**. Le code et les créations originales du projet sont disponibles sous [CC BY-NC 4.0](LICENSE). Les composants tiers conservent leurs licences.
 
 </details>
