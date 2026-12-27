@@ -7,6 +7,8 @@ runtime/
 /img/*
 /sauvegarde/
 /extensions/
+/iOS/
+/codemagic.yaml
 tmp/
 .android-user/
 .runtime/
