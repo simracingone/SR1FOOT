@@ -1,14 +1,21 @@
 # Historique des versions
 
+## 1.3.4 — 27 décembre 2026
+
+- Publication Windows corrigée : application vierge de clubs, équipes, joueurs, matchs, images personnelles et extensions.
+- Suppression des données FCBJ codées dans l’interface et de la création automatique d’une équipe au premier démarrage.
+- Construction de l’archive depuis une liste explicite de fichiers publics.
+
 ## 1.3.3 — 27 décembre 2026
+
+Publication retirée et remplacée par la version 1.3.4.
 
 - Retrait des tâches de mise à jour et réorganisation des paramètres Windows.
 - Calendrier et statistiques : résultats lisibles, écussons alignés et prise en charge des forfaits à domicile ou à l’extérieur.
 - Clubs et équipes : vues grille et liste, cartes alignées et écussons agrandis.
-- Équipe type, Studio graphique, cartes joueurs et classement : profils et données plus lisibles.
-- Extensions autonomes pour les faits de match, l’équipe type, les cartes joueurs et PippoFoot.
+- Studio graphique et classement : profils et données plus lisibles.
+- Conversion des modules en extensions autonomes.
 - Sauvegardes complètes ou par club, avec toutes ses équipes, rencontres, joueurs et images ; import ciblé.
-- PippoFoot : zones de montée, descente et départage alignées sur le tableau 2026/2027 du District de l’Isère.
 - Paramètres simplifiés et bouton Rafraîchir dans la barre supérieure.
 
 ## 1.3.2 — 12 décembre 2026

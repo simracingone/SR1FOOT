@@ -12,7 +12,7 @@ SR1 Foot est une application Windows locale. Une connexion Internet est nécessa
 ## Installation simple sous Windows
 
 1. Ouvrez les [releases GitHub](https://github.com/simracingone/SR1FOOT/releases) et choisissez la version souhaitée.
-2. Téléchargez l’archive Windows `SR1FOOT-Windows-v1.3.2.zip` pour la version 1.3.2.
+2. Téléchargez l’archive Windows `SR1FOOT-Windows-v1.3.4.zip` pour la version 1.3.4.
 3. Décompressez entièrement le fichier ZIP dans un dossier, par exemple `Documents\SR1-Foot`.
 4. Ouvrez le dossier décompressé.
 5. Double-cliquez sur `installer.bat`.
@@ -32,7 +32,7 @@ Ne lancez pas l’application directement depuis l’archive ZIP : elle doit d�
 
 Après l’installation, conservez ensemble le code, `node_modules`, `runtime`, `data` et `img`. Les données restent sur le support utilisé.
 
-Sur une tablette Windows, ouvrez `fdm.bat` depuis ce même dossier pour la saisie des faits de match. Les deux fenêtres partagent les données de l’installation.
+Le mode tablette nécessite l’extension Faits de match, distribuée séparément. Une fois installée dans `extensions/match-facts/`, ouvrez `fdm.bat` depuis ce même dossier. Les deux fenêtres partagent les données de l’installation.
 
 ## Installation avec Node.js déjà présent
 
@@ -59,7 +59,7 @@ Pour préparer les données du téléphone, démarrez SR1 Foot PC, ouvrez **Para
 - Relancez `installer.bat` : l’installation existante sera réparée.
 - En cas d’échec, consultez `installation.log` dans le dossier du logiciel.
 
-Les dossiers `node_modules`, `runtime` et `data` ne sont volontairement pas fournis dans le dépôt GitHub.
+Les dossiers `node_modules`, `runtime`, `data`, `img`, `sauvegarde` et `extensions` ne sont volontairement pas fournis dans le dépôt GitHub ni dans l’archive Windows. Chaque installation démarre sans données ni extensions.
 
 ## Mettre SR1 Foot à jour
 

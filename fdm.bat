@@ -2,6 +2,11 @@
 setlocal
 for %%I in ("%~dp0.") do set "APP_ROOT=%%~fI"
 cd /d "%APP_ROOT%"
+if not exist "%APP_ROOT%\extensions\match-facts\fdm.html" (
+  echo L'extension Faits de match n'est pas installee dans ce dossier.
+  pause
+  exit /b 1
+)
 if not exist "%APP_ROOT%\node_modules\electron\dist\electron.exe" (
   echo Lancez installer.bat une premiere fois pour installer SR1 Foot.
   pause

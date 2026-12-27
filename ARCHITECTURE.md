@@ -24,13 +24,12 @@ L’application PC reste la source de référence. Le mobile reçoit les donnée
 - `src/formation-studio.js` : formations, terrain, banc, glisser-déposer et Studio graphique.
 - `src/formation-design.css` : habillage du terrain, des compositions et des aperçus du Studio.
 - `src/legal-brand.css` : identité SR1 Foot et présentation des informations légales.
-- `src/best-team.js` : calcul de l’équipe type.
-- `src/rating-cards.js` gère les notes des joueurs et l’export PNG.
-- `src/match-events.js` et `src/match-events-ui.js` gèrent le catalogue, la chronologie et les statistiques issues des faits de match.
+- `src/best-team-engine.js` : calcul partagé de l’équipe type utilisé par le Studio graphique.
+- `src/player-profile-rating.js` : évaluations des joueurs dans le profil.
+- `src/match-events.js` gère le catalogue et les statistiques issues des faits de match.
 - `src/studio-stats.js` génère les affiches de statistiques au format portrait.
-- `fdm.bat` ouvre la fenêtre tactile `src/fdm.html`. Elle partage le processus Electron et les collections de cette installation avec l’application principale.
+- `fdm.bat` ouvre la fenêtre tactile de l’extension Faits de match lorsqu’elle est installée séparément.
 - `src/match-live.js` applique les actions, le chronomètre, la feuille de match et l’annulation aux rencontres existantes. Le temps de jeu est calculé à partir des titulaires, des entrées, des sorties et du chronomètre arrêté.
-- `src/rating-cards.css` : cartes Bronze, Argent, Or et Spéciale, formulaire de performance et mise en page.
 - `src/stats-plus.js` : classements, connexions et forme des joueurs.
 - `src/standings.js` : classement manuel et calculé pour chaque équipe et saison.
 - `src/standings.css` : tableau de classement, séries de résultats et saisie compacte.
@@ -42,7 +41,7 @@ L’application PC reste la source de référence. Le mobile reçoit les donnée
 
 ## Extensions
 
-Les extensions autonomes vivent dans `extensions/<id>/`. Leur `manifest.json` décrit
+Les extensions autonomes, installées séparément par l’utilisateur, vivent dans `extensions/<id>/`. Leur `manifest.json` décrit
 leur page, leurs assets et leurs fichiers de données. `src/extension-manager.js`
 détecte les manifests, charge le JavaScript et le CSS, puis ajoute la navigation
 de l’extension. Le cœur ne contient donc aucun branchement spécifique à une

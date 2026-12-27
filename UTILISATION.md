@@ -6,7 +6,7 @@ Ce guide est destiné aux entraîneurs et responsables de club, y compris sans c
 
 Double-cliquez sur `demarrer.bat`. La page **Tableau de bord** s’ouvre et présente l’équipe actuellement chargée.
 
-Le **Mode d’emploi** est aussi disponible dans **Paramètres**, avec un rappel des nouveautés de la version.
+Le mode d’emploi est disponible dans ce fichier. L’application démarre sans données ni extensions.
 
 ## 2. Créer un club et une équipe
 
@@ -36,13 +36,13 @@ Le pseudo est utilisé en priorité. S’il est vide, le prénom devient le nom 
 2. Choisissez les clubs domicile et visiteur, la compétition, la date et l’heure.
 3. Après le match, passez son état à **Joué** et saisissez le score.
 4. Sélectionnez les participants.
-5. Ouvrez **Faits de match** pour ajouter les actions ou retrouver celles saisies depuis le banc.
+5. Si l’extension Faits de match est installée séparément, ouvrez-la pour ajouter les actions ou retrouver celles saisies depuis le banc.
 
 Les tableaux de statistiques sont recalculés à partir des participants et événements enregistrés.
 
-Utilisez le champ **Rencontre** dans la barre supérieure pour choisir le match actif. Les écussons sont affichés dans l’ordre domicile, visiteur. Cette sélection est partagée avec **Faits de match**, **Formation** et **Studio graphique**.
+Utilisez le champ **Rencontre** dans la barre supérieure pour choisir le match actif. Les écussons sont affichés dans l’ordre domicile, visiteur. Cette sélection est partagée avec **Formation**, **Studio graphique** et, si elle est installée, l’extension **Faits de match**.
 
-### Saisir les faits depuis le banc
+### Saisir les faits depuis le banc avec l’extension Faits de match
 
 1. Ouvrez `fdm.bat` sur la tablette Windows ou choisissez **Mode tablette** dans **Faits de match**.
 2. Sélectionnez la rencontre et vérifiez les titulaires et remplaçants dans **Feuille de match**.
@@ -78,7 +78,7 @@ Le module **Stats** rassemble les résultats, les statistiques individuelles, la
 
 ### Cartes joueurs
 
-Le module **Cartes joueurs** calcule automatiquement la note générale et les attributs VIT, TIR, PAS, DRI, DEF et PHY à partir du poste et des statistiques. Les actions renseignées dans **Faits de match** alimentent les profils et les cartes lorsqu’une rencontre de championnat est marquée jouée avec son score final. Le coach peut définir une note manuelle depuis la fiche joueur ou appliquer un ajustement permanent. L’ajustement pour une seule rencontre se renseigne dans son bilan individuel. Les fonds Bronze, Argent et Or sont attribués automatiquement. Le coach choisit les fonds Bleue, Champion et Rouge dans la fiche joueur. Le bouton **Exporter en PNG** crée une image datée de la carte.
+L’extension **Cartes joueurs**, distribuée séparément, calcule les notes et attributs à partir du poste et des statistiques. Une fois installée, elle permet d’exporter les cartes en PNG.
 
 ## 7. Gérer le classement de l’équipe
 

@@ -1776,11 +1776,6 @@ public final class MainActivity extends Activity {
     private int standingZoneColor(int count,int rank){
         JSONObject team=db.find("teams",db.teamId());
         if(team==null)return 0;
-        if(count==14&&"team-fcbj-fanion-n2".equals(db.teamId())){
-            if(rank==1)return 0xff1c995c;
-            if(rank==11)return 0xffd88b11;
-            if(rank>=12)return 0xffda4558;
-        }
         if(count==18&&"Ligue 1".equals(team.optString("level"))){
             if(rank<=3||rank==5||rank==6)return 0xff3973d6;
             if(rank==4)return 0xff8661c2;

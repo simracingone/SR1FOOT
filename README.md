@@ -4,17 +4,19 @@
 
 SR1 Foot réunit l’effectif, les compositions, les résultats et les statistiques dans une application Windows pensée pour les entraîneurs et les responsables de clubs de football amateur.
 
-[**Télécharger SR1 Foot 1.3.3 pour Windows**](https://github.com/simracingone/SR1FOOT/releases/download/v1.3.3/SR1FOOT-Windows-v1.3.3.zip) · [Voir les nouveautés](CHANGELOG.md) · [Lire le mode d’emploi](UTILISATION.md)
+[**Télécharger SR1 Foot 1.3.4 pour Windows**](https://github.com/simracingone/SR1FOOT/releases/download/v1.3.4/SR1FOOT-Windows-v1.3.4.zip) · [Voir les nouveautés](CHANGELOG.md) · [Lire le mode d’emploi](UTILISATION.md)
 
 ![Une équipe de football amateur écoute son entraîneur au bord du terrain](docs/presentation/football-amateur.webp)
 
 **Gratuit · Windows 10 et 11 · Hors connexion après l’installation**
 
+L’application est fournie vierge : aucun club, joueur, match, logo personnel ou extension n’est inclus. Chaque utilisateur crée ses propres données. Les extensions seront proposées séparément.
+
 ## Avant, pendant et après le match
 
 | Avant le match | Au bord du terrain | Après le match |
 | --- | --- | --- |
-| Préparez le calendrier, sélectionnez les joueurs disponibles et placez les titulaires et les remplaçants sur le terrain. | Démarrez le chronomètre et ajoutez les buts, passes, cartons et remplacements dans la chronologie. Un mode tactile est disponible sur tablette Windows. | Retrouvez les résultats et les statistiques des joueurs et gardiens. Créez des bilans, des compositions ou des cartes joueurs à partager en PDF ou PNG selon le modèle. |
+| Préparez le calendrier, sélectionnez les joueurs disponibles et placez les titulaires et les remplaçants sur le terrain. | Avec l’extension Faits de match, démarrez le chronomètre et ajoutez les actions dans la chronologie. Le mode tactile est également fourni par cette extension. | Retrouvez les résultats et les statistiques des joueurs et gardiens. Créez des bilans et des compositions à partager en PDF ou PNG. |
 
 ## L’application en images
 
@@ -25,7 +27,7 @@ SR1 Foot réunit l’effectif, les compositions, les résultats et les statistiq
 | Formation | Faits de match |
 | --- | --- |
 | [![Terrains et joueurs fictifs dans le module Formation](docs/presentation/composition.webp)](docs/presentation/composition.webp) | [![Commandes du match et chronologie dans le module Faits de match](docs/presentation/faits-de-match.webp)](docs/presentation/faits-de-match.webp) |
-| Placez votre onze par glisser-déposer et préparez le banc. | Saisissez les actions en direct ou complétez la feuille après le match. |
+| Placez votre onze par glisser-déposer et préparez le banc. | Aperçu de l’extension Faits de match, distribuée séparément. |
 
 *La photo d’ambiance est générée. Les captures montrent l’application avec des données fictives.*
 

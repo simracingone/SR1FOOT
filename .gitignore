@@ -6,6 +6,7 @@ runtime/
 /data/
 /img/*
 /sauvegarde/
+/extensions/
 tmp/
 .android-user/
 .runtime/

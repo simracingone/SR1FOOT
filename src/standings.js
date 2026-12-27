@@ -36,11 +36,6 @@ function standingFormDots(row){
 }
 async function saveStandings(){const record=standingRecord();if(record)record.updatedAt=new Date().toISOString();await window.stadium.write('standings',state.standings)}
 function standingZones(record,count){
-  if(activeTeam()?.id==='team-fcbj-fanion-n2'&&count===14)return [
-    {from:1,to:1,kind:'promotion',label:'Promotion en N1'},
-    {from:11,to:11,kind:'risk',label:'Relégation possible · moins bon 11e des groupes'},
-    {from:12,to:14,kind:'relegation',label:'Relégation en R1'}
-  ];
   if(activeTeam()?.level==='Ligue 1'&&count===18)return [
     {from:1,to:3,kind:'europe',label:'Ligue des champions'},
     {from:4,to:4,kind:'qualifying',label:'Qualification Ligue des champions'},

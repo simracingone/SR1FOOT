@@ -1,52 +1,5 @@
 const content = document.getElementById('content');
 const state = { players: [], clubs: [], matches: [], teams: [], formations: [], seasons: [], standings: [], settings: {} };
-const fcbjPublicPlayerAssets = {
-  'fcbj-florian-allapo': { photo:'img/joueurs/fcbj-florian-allapo.png', stats:{matchesPlayed:2,goals:0,assists:0,minutesPlayed:180,yellowCards:0,redCards:0} },
-  'fcbj-ronan-jay': { photo:'img/joueurs/fcbj-ronan-jay.png', stats:{matchesPlayed:7,goals:0,assists:0,minutesPlayed:630,yellowCards:0,redCards:0} },
-  'fcbj-houssame-dini-boinali': { photo:'img/joueurs/fcbj-houssame-dini-boinali.png', stats:{matchesPlayed:8,goals:1,assists:0,minutesPlayed:669,yellowCards:2,redCards:0} },
-  'fcbj-mamadou-ndiaye': { photo:'img/joueurs/fcbj-mamadou-ndiaye.png', stats:{matchesPlayed:4,goals:0,assists:0,minutesPlayed:226,yellowCards:0,redCards:0} },
-  'fcbj-hichem-khoutri': { photo:'img/joueurs/fcbj-hichem-khoutri.png', stats:{matchesPlayed:9,goals:1,assists:0,minutesPlayed:810,yellowCards:0,redCards:0} },
-  'fcbj-marley-alijah-felix': { photo:'img/joueurs/fcbj-marley-alijah-felix.png', stats:{matchesPlayed:9,goals:1,assists:0,minutesPlayed:774,yellowCards:2,redCards:0} },
-  'fcbj-engeda-romeyer': { photo:'img/joueurs/fcbj-engeda-romeyer.png', stats:{matchesPlayed:3,goals:0,assists:0,minutesPlayed:6,yellowCards:0,redCards:0} },
-  'fcbj-felix-victor-anlong-nzouango-bikien': { photo:'img/joueurs/fcbj-felix-victor-anlong-nzouango-bikien.png', stats:{matchesPlayed:8,goals:0,assists:0,minutesPlayed:708,yellowCards:0,redCards:0} },
-  'fcbj-noah-granjon': { photo:'img/joueurs/fcbj-noah-granjon.png', stats:{matchesPlayed:2,goals:0,assists:0,minutesPlayed:15,yellowCards:0,redCards:0} },
-  'fcbj-enzo-balenga-nsombi': { photo:'img/joueurs/fcbj-enzo-balenga-nsombi.png', stats:{} },
-  'fcbj-pape-sambou-sarr': { photo:'img/joueurs/fcbj-pape-sambou-sarr.png', stats:{} },
-  'fcbj-ilan-carrafa': { photo:'img/joueurs/fcbj-ilan-carrafa.png', stats:{matchesPlayed:4,goals:0,assists:0,minutesPlayed:23,yellowCards:0,redCards:0} },
-  'fcbj-adil-hitouss': { photo:'img/joueurs/fcbj-adil-hitouss.png', stats:{matchesPlayed:9,goals:1,assists:0,minutesPlayed:737,yellowCards:0,redCards:0} },
-  'fcbj-dorian-samba-ndoudi': { photo:'img/joueurs/fcbj-dorian-samba-ndoudi.png', stats:{matchesPlayed:9,goals:3,assists:0,minutesPlayed:593,yellowCards:0,redCards:0} },
-  'fcbj-yanis-mecheri': { photo:'img/joueurs/fcbj-yanis-mecheri.png', stats:{matchesPlayed:9,goals:3,assists:0,minutesPlayed:184,yellowCards:0,redCards:0} },
-  'fcbj-jimmy-nirlo': { photo:'img/joueurs/fcbj-jimmy-nirlo.png', stats:{matchesPlayed:9,goals:0,assists:0,minutesPlayed:810,yellowCards:0,redCards:0} },
-  'fcbj-erwan-norde': { photo:'img/joueurs/fcbj-erwan-norde.png', stats:{matchesPlayed:9,goals:2,assists:0,minutesPlayed:810,yellowCards:2,redCards:0} },
-  'fcbj-ylan-etienne': { photo:'img/joueurs/fcbj-ylan-etienne.png', stats:{matchesPlayed:8,goals:3,assists:0,minutesPlayed:479,yellowCards:0,redCards:0} },
-  'fcbj-naim-dhib': { photo:'img/joueurs/fcbj-naim-dhib.png', stats:{matchesPlayed:5,goals:0,assists:0,minutesPlayed:322,yellowCards:1,redCards:0} },
-  'fcbj-matthieu-mainge': { photo:'img/joueurs/fcbj-matthieu-mainge.png', stats:{} },
-  'fcbj-kelian-mersel': { photo:'img/joueurs/fcbj-kelian-mersel.png', stats:{} },
-  'fcbj-livty-kpolo': { photo:'img/joueurs/fcbj-livty-kpolo.png', stats:{matchesPlayed:8,goals:4,assists:0,minutesPlayed:684,yellowCards:2,redCards:0} },
-  'fcbj-moulaye-idrissa-ba': { photo:'img/joueurs/fcbj-moulaye-idrissa-ba.png', stats:{matchesPlayed:8,goals:0,assists:0,minutesPlayed:148,yellowCards:0,redCards:0} },
-  'fcbj-pierre-kohser': { photo:'img/joueurs/fcbj-pierre-kohser.png', stats:{} }
-};
-const fcbjOfficialPlayerAssets = {
-  'fcbj-florian-allapo':'img/joueurs/fcbj-official-fcbj-florian-allapo.jpg',
-  'fcbj-ronan-jay':'img/joueurs/fcbj-official-fcbj-ronan-jay.jpg',
-  'fcbj-houssame-dini-boinali':'img/joueurs/fcbj-official-fcbj-houssame-dini-boinali.jpg',
-  'fcbj-mamadou-ndiaye':'img/joueurs/fcbj-official-fcbj-mamadou-ndiaye.jpg',
-  'fcbj-felix-victor-anlong-nzouango-bikien':'img/joueurs/fcbj-official-fcbj-felix-victor-anlong-nzouango-bikien.jpg',
-  'fcbj-hichem-khoutri':'img/joueurs/fcbj-official-fcbj-hichem-khoutri.jpg',
-  'fcbj-engeda-romeyer':'img/joueurs/fcbj-official-fcbj-engeda-romeyer.jpg',
-  'fcbj-jimmy-nirlo':'img/joueurs/fcbj-official-fcbj-jimmy-nirlo.jpg',
-  'fcbj-erwan-norde':'img/joueurs/fcbj-official-fcbj-erwan-norde.jpg',
-  'fcbj-ilan-carrafa':'img/joueurs/fcbj-official-fcbj-ilan-carrafa.jpg',
-  'fcbj-marley-alijah-felix':'img/joueurs/fcbj-official-fcbj-marley-alijah-felix.jpg',
-  'fcbj-dorian-samba-ndoudi':'img/joueurs/fcbj-official-fcbj-dorian-samba-ndoudi.jpg',
-  'fcbj-yanis-mecheri':'img/joueurs/fcbj-official-fcbj-yanis-mecheri.jpg',
-  'fcbj-naim-dhib':'img/joueurs/fcbj-official-fcbj-naim-dhib.jpg',
-  'fcbj-adil-hitouss':'img/joueurs/fcbj-official-fcbj-adil-hitouss.jpg',
-  'fcbj-livty-kpolo':'img/joueurs/fcbj-official-fcbj-livty-kpolo.jpg',
-  'fcbj-moulaye-idrissa-ba':'img/joueurs/fcbj-official-fcbj-moulaye-idrissa-ba.jpg',
-  'fcbj-ylan-etienne':'img/joueurs/fcbj-official-fcbj-ylan-etienne.jpg',
-  'fcbj-noah-granjon':'img/joueurs/fcbj-official-fcbj-noah-granjon.jpg'
-};
 const manualLabels = { goals:'Buts', assists:'Passes décisives', matchesPlayed:'Matchs joués', wins:'Victoires', draws:'Nuls', losses:'Défaites', cleanSheets:'Clean sheets', goalsConceded:'Buts encaissés', keeperWon:'Duels gagnés', keeperLost:'Duels perdus', yellowCards:'Cartons jaunes', redCards:'Cartons rouges', whiteCards:'Cartons blancs' };
 const titles = { overview:'TABLEAU DE BORD', players:'EFFECTIF JOUEURS', clubs:'CLUBS & ÉQUIPES', matches:'RENCONTRES', facts:'FAITS DE MATCH', standings:'CLASSEMENT', stats:'STATISTIQUES', formation:'FORMATION & COMPOSITION', studio:'STUDIO GRAPHIQUE', settings:'PARAMÈTRES' };
 let page = 'overview', editing = null, view = { players:'grid', clubs:'grid' }, composition = { matchId:'', formation:'4-3-3', participantIds:[], positions:{} }, studioLayout = 'club', studioOrientation = 'portrait', transferToken = '';
@@ -61,7 +14,7 @@ const label = player => {
 };
 const club = id => state.clubs.find(item => item.id === id);
 const activeTeam = () => state.teams.find(item => item.id === state.settings.activeTeamId) || state.teams[0];
-const ownClub = () => activeTeam()?.clubId || state.settings.mainClubId || 'club-fcbj';
+const ownClub = () => activeTeam()?.clubId || state.settings.mainClubId || '';
 const activeSeasonId = () => state.settings.activeSeasons?.[activeTeam()?.id] || '';
 function activeSeasonName() {
   return state.seasons.find(item => item.teamId === activeTeam()?.id && item.id === activeSeasonId())?.name || 'Saison initiale';
@@ -437,26 +390,7 @@ async function initialize(){
     await window.sr1Extensions?.ready;
     const snapshot = await window.stadium.snapshot();
     Object.assign(state, snapshot, { settings: snapshot.settings[0] || {} });
-    const enrichedFcbjPlayers = state.players.map(player => {
-      const officialPhoto = fcbjOfficialPlayerAssets[player.id];
-      const asset = fcbjPublicPlayerAssets[player.id];
-      if (!officialPhoto && !asset) return player;
-      if (officialPhoto) return { ...player, photo: officialPhoto, manualStatsByTeam: { ...(player.manualStatsByTeam || {}), 'team-fcbj-fanion-n2': {} }, notes: `${player.notes || ''}`.replace(/ Statistiques publiques saison 2026\/2027 intégrées depuis Global Sports Archive\.?$/, '').replace(/ Statistiques individuelles publiques non détaillées\.?$/, ' Portrait officiel FCBJ 2026/2027 intégré.') };
-      const teamId = 'team-fcbj-fanion-n2';
-      const stats = { ...(player.manualStatsByTeam?.[teamId] || {}), ...asset.stats };
-      return { ...player, photo: asset.photo, manualStatsByTeam: { ...(player.manualStatsByTeam || {}), [teamId]: stats }, notes: `${player.notes || ''}`.replace(/ Statistiques individuelles publiques non détaillées\.?$/, ' Statistiques publiques saison 2026/2027 intégrées depuis Global Sports Archive.') };
-    });
-    if (JSON.stringify(enrichedFcbjPlayers) !== JSON.stringify(state.players)) await save('players', enrichedFcbjPlayers);
-    if(!state.teams.length){
-      const team={id:crypto.randomUUID(),name:'Équipe principale',category:'Seniors',level:'',format:'Football à 11',clubId:state.settings.mainClubId||state.clubs[0]?.id||'',createdAt:new Date().toISOString()};
-      await save('teams',[team]);state.settings.activeTeamId=team.id;state.settings.mainClubId=team.clubId;await window.stadium.write('settings',[state.settings]);
-    }
-    const knownTeams={
-      'b5c3e44c-99a3-4055-ae59-d554c8e31de6':{name:'Vétérans à 11',category:'Vétérans',level:'Vétérans',format:'Football à 11'},
-      '00731506-7073-4732-a9e3-ac3faa01fbae':{name:'Seniors 3',category:'Seniors',level:'D5',format:'Football à 11'},
-      'e45003ec-d727-434e-ab40-b454261ee50a':{name:'Équipe Ligue 1',category:'Seniors',level:'Ligue 1',format:'Football à 11'}
-    };
-    const normalizedTeams=state.teams.map(team=>knownTeams[team.id]?{...team,...knownTeams[team.id]}:{...team,format:team.format||'Football à 11'});
+    const normalizedTeams=state.teams.map(team=>({...team,format:team.format||'Football à 11'}));
     if(JSON.stringify(normalizedTeams)!==JSON.stringify(state.teams))await save('teams',normalizedTeams);
     const migrated=state.players.map(player=>{
       const position=legacyPositions[player.position]||player.position||'',secondary=[...new Set((player.secondaryPositions||[]).map(value=>legacyPositions[value]||value).filter(value=>positions.includes(value)&&value!==position))];
